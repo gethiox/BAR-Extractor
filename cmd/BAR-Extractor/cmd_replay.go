@@ -93,13 +93,13 @@ func cmdReplay(args []string) error {
 	fs.Float64Var(&c.warm, "warm", 3, "videos: seconds simulated before --from so effects already run")
 	fs.BoolVar(&c.scan, "scan", false, "quickly re-simulate the whole game (no animation data) and list the biggest battles with ready-made --from/--to/--area flags")
 	fs.BoolVar(&c.noMap, "no-map", false, "do not export the map")
-	fs.Var(&c.content, "content", "extra content for map features (repeatable, see 'barex map -h')")
+	fs.Var(&c.content, "content", "extra content for map features (repeatable, see 'BAR-Extractor map -h')")
 	fs.Float64Var(&c.minLife, "min-life", 0, "skip units that live shorter than this many seconds in the window")
 	fs.BoolVar(&c.keep, "keep-temp", false, "keep intermediate files")
 	fs.BoolVar(&c.noFX, "no-fx", false, "skip projectiles, beams and explosions")
 	fs.BoolVar(&c.noFeatures, "no-features", false, "skip wrecks and map features (trees, rocks)")
 	fs.Usage = func() {
-		fmt.Fprintln(os.Stderr, "usage: barex replay [flags] <replay.sdfz>")
+		fmt.Fprintln(os.Stderr, "usage: BAR-Extractor replay [flags] <replay.sdfz>")
 		fs.PrintDefaults()
 	}
 	fs.Parse(args)

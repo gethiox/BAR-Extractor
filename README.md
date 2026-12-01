@@ -1,6 +1,6 @@
-# barex — Beyond All Reason → Blender extractor
+# BAR-Extractor — Beyond All Reason → Blender extractor
 
-`barex` converts Beyond All Reason (BAR) content into native Blender `.blend` files:
+`BAR-Extractor` converts Beyond All Reason (BAR) content into native Blender `.blend` files:
 
 * **Units & buildings** (S3O models): one armature-skinned mesh per unit with
   Cycles/Eevee materials that recreate BAR's unit shader (team colour, emission,
@@ -32,7 +32,7 @@ and runs a small embedded Python script inside `blender --background`.
 * BAR game content: a checkout of
   [Beyond-All-Reason](https://github.com/beyond-all-reason/Beyond-All-Reason)
   (or a `.sdd`), a `.sdz/.sd7` archive, a rapid package (`packages/*.sdp`), or
-  simply your BAR **data directory** — barex then picks the installed
+  simply your BAR **data directory** — BAR-Extractor then picks the installed
   `byar:test` version from the rapid index.
 
 ## Build
@@ -42,31 +42,39 @@ Prebuilt binaries for Linux, macOS and Windows are on the
 yourself (Go 1.24+):
 
 ```sh
-go install github.com/gethiox/BAR-Extractor/cmd/barex@latest
+go install github.com/gethiox/BAR-Extractor/cmd/BAR-Extractor@latest
 # or from a clone (no network needed, dependencies are vendored in vendor/):
-go build -o barex ./cmd/barex
+go build -o BAR-Extractor ./cmd/BAR-Extractor
 ```
+
+`BAR-Extractor version` prints the version it was built from.
+
+Releases are made by GitHub Actions (`.github/workflows/release.yml`): pushing a
+`v*` tag that points at a commit on `main` runs `go vet` and the tests, builds
+all five platforms and creates a draft release with the binaries,
+`SHA256SUMS` and notes generated from the commits. Review the draft, then
+publish it.
 
 ## Usage
 
 ```sh
 # every Armada, Cortex and Legion unit (+ wrecks) into ./bar_export/units/<faction>/<unit>.blend
-barex units --game ~/.local/state/Beyond\ All\ Reason
+BAR-Extractor units --game ~/.local/state/Beyond\ All\ Reason
 
 # a few units, compact per-unit textures packed into the .blend, Cycles preset
-barex units --game ~/src/Beyond-All-Reason --units armcom,corkorg,armpw --compact --engine cycles
+BAR-Extractor units --game ~/src/Beyond-All-Reason --units armcom,corkorg,armpw --compact --engine cycles
 
 # one catalog .blend per faction with all units laid out on shelves
-barex units --game ~/src/Beyond-All-Reason --only catalog
+BAR-Extractor units --game ~/src/Beyond-All-Reason --only catalog
 
 # a map (path or name found in the data dir); --game adds BAR wrecks/units,
 # --content adds feature sets the map depends on (e.g. BAR's "mapfeatures")
-barex map --game ~/src/Beyond-All-Reason --content ~/src/mapfeatures maps/hooked_1.1.1.sd7
+BAR-Extractor map --game ~/src/Beyond-All-Reason --content ~/src/mapfeatures maps/hooked_1.1.1.sd7
 
-barex list --game ~/src/Beyond-All-Reason --factions leg
+BAR-Extractor list --game ~/src/Beyond-All-Reason --factions leg
 ```
 
-Run `barex units -h` / `barex map -h` for all flags. The most useful ones:
+Run `BAR-Extractor units -h` / `BAR-Extractor map -h` for all flags. The most useful ones:
 
 | flag | meaning |
 |---|---|
@@ -136,19 +144,19 @@ Run `barex units -h` / `barex map -h` for all flags. The most useful ones:
 
 ```sh
 # what is in the replay
-barex replay --info battle.sdfz
+BAR-Extractor replay --info battle.sdfz
 
 # find the big fights (fast headless pass, prints ready-made flags)
-barex replay --scan battle.sdfz
+BAR-Extractor replay --scan battle.sdfz
 
 # bake one battle: 90 seconds around a place on the map
-barex replay --from 14:30 --to 16:00 --area 9700,5600,1500 battle.sdfz
+BAR-Extractor replay --from 14:30 --to 16:00 --area 9700,5600,1500 battle.sdfz
 
 # the entire game (big!) in 5-minute files
-barex replay --split 5:00 battle.sdfz
+BAR-Extractor replay --split 5:00 battle.sdfz
 ```
 
-A replay only contains the players' commands, so barex re-runs the game:
+A replay only contains the players' commands, so BAR-Extractor re-runs the game:
 
 1. reads the replay header (engine version, game version, map, players);
 2. downloads — once, into a cache (`--cache`, default: your user cache dir) — the
@@ -202,11 +210,11 @@ lights, bloom, SSAO, shadows and distortion — the in-game look, frame-locked:
 
 ```sh
 # default spectator view
-barex replay --from 20:30 --to 20:40 --video fight.mp4 battle.sdfz
+BAR-Extractor replay --from 20:30 --to 20:40 --video fight.mp4 battle.sdfz
 # a player's own camera (players' cameras are recorded in the replay)
-barex replay --from 20:30 --to 20:40 --camera player:Leohvm --video fight.mp4 battle.sdfz
+BAR-Extractor replay --from 20:30 --to 20:40 --camera player:Leohvm --video fight.mp4 battle.sdfz
 # a camera you animated in a baked replay scene
-barex replay --from 20:30 --to 20:40 --camera "blend:fight.blend" --video fight.mp4 battle.sdfz
+BAR-Extractor replay --from 20:30 --to 20:40 --camera "blend:fight.blend" --video fight.mp4 battle.sdfz
 ```
 
 How it works: a capture widget pauses the replay, applies the graphics preset
@@ -218,7 +226,7 @@ no matter how slow the rendering is. ffmpeg (on `PATH`) encodes the result; give
 a folder name instead of `.mp4` to keep the PNG frames.
 
 * `--camera blend:<file.blend>[:<camera>]` samples the scene camera (or the named
-  one) of a scene baked by `barex replay` — animate it with Blender's tools, the
+  one) of a scene baked by `BAR-Extractor replay` — animate it with Blender's tools, the
   game renders exactly that path (position, direction, lens/FOV).
 * `--camera player:<name|id>` follows that player's camera broadcasts, smoothed.
 * `--commands` draws the players' orders (a line from each unit to its target,
@@ -264,13 +272,13 @@ a 2000-unit game at `high`).
   approximations derived from the weapon definitions (not the game's CEG particle
   systems), and piece visibility is the unit's rest state (the engine's Lua API
   cannot read hidden pieces), so script-shown muzzle flares are replaced by
-  barex's own muzzle flashes. Terrain deformation (craters) is not baked.
+  BAR-Extractor's own muzzle flashes. Terrain deformation (craters) is not baked.
 * Animations come from simulating the scripts headlessly, the simulated unit
   "moves" at its max speed, has full health and is fully built. Scripts with
   random idle variations produce one possible (non-looping) idle.
 * One unit (`raptorartillery`) uses a Collada model and is skipped.
 * Maps can depend on other archives for their feature models (e.g. `Map Helper v1`);
-  barex looks for them in the BAR data directory (`games/`, `maps/`, rapid). If a
+  BAR-Extractor looks for them in the BAR data directory (`games/`, `maps/`, rapid). If a
   feature set is missing, add it with `--content`.
 
 ## Development

@@ -44,4 +44,4 @@ for i in range(n):
     keys.append([p.x / s + mx / 2, p.z / s, -p.y / s + mz / 2, fwd.x, fwd.z, -fwd.y, math.degrees(vfov)])
 with open(out, "w") as f:
     json.dump({"keys": keys}, f)
-print("[barex] exported %d camera keys from %s" % (len(keys), cam.name))
+print("[BAR-Extractor] exported %d camera keys from %s" % (len(keys), cam.name))

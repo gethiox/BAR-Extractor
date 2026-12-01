@@ -35,7 +35,7 @@ func cmdMap(args []string) error {
 	engine := fs.String("engine", "eevee", "render engine preset: eevee or cycles")
 	keep := fs.Bool("keep-temp", false, "keep intermediate files")
 	fs.Usage = func() {
-		fmt.Fprintln(os.Stderr, "usage: barex map [flags] <map.sd7|map.sdz|map.sdd> ...")
+		fmt.Fprintln(os.Stderr, "usage: BAR-Extractor map [flags] <map.sd7|map.sdz|map.sdd> ...")
 		fs.PrintDefaults()
 	}
 	fs.Parse(args)

@@ -1,6 +1,6 @@
 # build output
-/barex
-/barex.exe
+/BAR-Extractor
+/BAR-Extractor.exe
 /dist/
 
 # exports and renders

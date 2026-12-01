@@ -19,8 +19,8 @@ the public domain. They are used to unpack Recoil engine builds (`.7z`).
 
 ## Replays
 
-`barex replay` downloads and runs the Recoil engine (GPL-2.0+) and the replay's
+`BAR-Extractor replay` downloads and runs the Recoil engine (GPL-2.0+) and the replay's
 game version from BAR's content servers at run time; nothing of either is
-redistributed with barex. The recording widget (`internal/replay/recorder.lua`)
-is barex's own code and is only installed into barex's private engine data
+redistributed with BAR-Extractor. The recording widget (`internal/replay/recorder.lua`)
+is BAR-Extractor's own code and is only installed into BAR-Extractor's private engine data
 directory while a replay is being re-simulated.

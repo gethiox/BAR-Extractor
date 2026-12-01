@@ -21,7 +21,7 @@ BV = bpy.app.version
 
 
 def log(*a):
-    print("[barex]", *a, flush=True)
+    print("[BAR-Extractor]", *a, flush=True)
 
 
 # ------------------------------------------------------------------ blob

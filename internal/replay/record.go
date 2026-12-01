@@ -175,7 +175,7 @@ func ReadRecording(path string) (rec *Recording, err error) {
 		}
 	}()
 	if string(rr.n(8)) != "BAREXREC" {
-		return nil, fmt.Errorf("%s: not a barex recording", path)
+		return nil, fmt.Errorf("%s: not a BAR-Extractor recording", path)
 	}
 	ver := rr.u32()
 	if ver != 3 {

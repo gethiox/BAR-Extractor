@@ -104,7 +104,7 @@ func filterOutput(out []byte, verbose bool) []byte {
 	// keep only our log lines and errors
 	var b strings.Builder
 	for _, l := range strings.Split(string(out), "\n") {
-		if strings.Contains(l, "[barex]") || strings.Contains(l, "Error") || strings.Contains(l, "Traceback") ||
+		if strings.Contains(l, "[BAR-Extractor]") || strings.Contains(l, "Error") || strings.Contains(l, "Traceback") ||
 			strings.HasPrefix(l, "  File") || strings.HasPrefix(l, "    ") {
 			b.WriteString(l)
 			b.WriteByte('\n')
@@ -124,7 +124,7 @@ func (r *Runner) Cleanup() {
 var replayBuilderPy []byte
 
 // RunReplay builds an animated replay scene from a bake manifest on top of
-// a map .blend (mapBlend may be empty). Output lines tagged [barex] are
+// a map .blend (mapBlend may be empty). Output lines tagged [BAR-Extractor] are
 // streamed to stderr as progress.
 func (r *Runner) RunReplay(manifest, mapBlend, out string) error {
 	dir, err := os.MkdirTemp("", "barex-py")
@@ -170,7 +170,7 @@ func streamCmd(cmd *exec.Cmd, verbose bool) error {
 		if len(tail) > 60 {
 			tail = tail[1:]
 		}
-		if verbose || strings.Contains(l, "[barex]") {
+		if verbose || strings.Contains(l, "[BAR-Extractor]") {
 			fmt.Fprintln(os.Stderr, l)
 		}
 	}

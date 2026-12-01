@@ -14,7 +14,7 @@ T0 = time.time()
 
 
 def log(*a):
-    print("[barex] %6.1fs" % (time.time() - T0), *a, flush=True)
+    print("[BAR-Extractor] %6.1fs" % (time.time() - T0), *a, flush=True)
 
 
 class Blob:
